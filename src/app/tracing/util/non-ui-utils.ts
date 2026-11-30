@@ -148,6 +148,12 @@ export function getKeys<T extends Record<string, unknown>>(
     return Object.keys(obj) as (keyof T & string)[];
 }
 
+export function getEntries<T extends object>(
+    obj: T,
+): [keyof T & string, T[keyof T]][] {
+    return Object.entries(obj) as [keyof T & string, T[keyof T]][];
+}
+
 /**
  * Adds all the non empty elements of an array into a string, separated by the specified separator string.
  * If the array has no non empty elements than undefined is returned otherwise the join result.

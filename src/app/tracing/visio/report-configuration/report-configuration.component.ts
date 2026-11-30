@@ -70,7 +70,8 @@ export class ReportConfigurationComponent implements DoCheck {
     private availableProps: {
         companyProps: PropInfo[];
         lotProps: PropInfo[];
-        sampleProps: PropInfo[];
+        stationSampleProps: PropInfo[];
+        lotSampleProps: PropInfo[];
     };
 
     constructor(
@@ -179,7 +180,7 @@ export class ReportConfigurationComponent implements DoCheck {
             },
             lotSampleLabel: {
                 title: "Lot Sample Box Label",
-                availableProps: this.availableProps.sampleProps,
+                availableProps: this.availableProps.lotSampleProps,
                 labelElements: _.cloneDeep(
                     roaSettings.labelSettings.lotSampleLabel,
                 ),
@@ -187,7 +188,7 @@ export class ReportConfigurationComponent implements DoCheck {
             },
             stationSampleLabel: {
                 title: "Station Sample Box Label",
-                availableProps: this.availableProps.sampleProps,
+                availableProps: this.availableProps.stationSampleProps,
                 labelElements: _.cloneDeep(
                     roaSettings.labelSettings.stationSampleLabel,
                 ),

@@ -7,7 +7,12 @@ import {
 } from "../data.model";
 import { DataService } from "../services/data.service";
 import { TableService } from "../services/table.service";
-import { getUpdatedObject, unionOfSets, Utils } from "../util/non-ui-utils";
+import {
+    getEntries,
+    getUpdatedObject,
+    unionOfSets,
+    Utils,
+} from "../util/non-ui-utils";
 import * as _ from "lodash";
 import { LabelElementInfo, PropInfo } from "./model";
 import { createDefaultROASettings, isPropElementInfoWithProp } from "./shared";
@@ -25,7 +30,8 @@ function sortProps(props: PropInfo[]): PropInfo[] {
 interface AvailableProps {
     companyProps: PropInfo[];
     lotProps: PropInfo[];
-    sampleProps: PropInfo[];
+    stationSampleProps: PropInfo[];
+    lotSampleProps: PropInfo[];
 }
 
 const KNOWN_DELIVERY_SPECIFIC_PROPS = [
@@ -53,11 +59,11 @@ const LOT_PROPS_PREFERENCE = [
     "lotAmountUnit",
 ];
 
-function isSimpleType(
-    value: any | boolean | number | string,
-): value is boolean | number | string {
-    return ["boolean", "number", "string"].includes(value);
-}
+// function isSimpleType(
+//     value: any | boolean | number | string,
+// ): value is boolean | number | string | undefined {
+//     return value === undefined || ["boolean", "number", "string"].includes(typeof value);
+// }
 
 function getReferencedProps(labelElementInfos: LabelElementInfo[][]): string[] {
     return Array.from(
@@ -70,12 +76,14 @@ function getReferencedProps(labelElementInfos: LabelElementInfo[][]): string[] {
     );
 }
 
+const WARNING_DATA_UNAVAILABLE = "Data is not available." as const;
+
 function column2PropInfo(c: TableColumn): PropInfo {
     return {
         prop: c.id,
         label: c.name,
         isDataUnavailable: c.dataIsUnavailable,
-        warnings: c.dataIsUnavailable ? "Data is not available." : undefined,
+        warnings: c.dataIsUnavailable ? WARNING_DATA_UNAVAILABLE : undefined,
     };
 }
 
@@ -112,11 +120,19 @@ export class ReportConfigurationService {
             deliveryColumnSets.columns,
             data.deliveries,
         );
-        const sampleProps = this.getSampleProperties(
-            dataServiceInputState.fclElements.samples,
+        const stationSampleProps = this.getSampleProperties(
+            dataServiceInputState.fclElements.samples.filter(
+                (s) => s.lot === undefined,
+            ),
         );
 
-        return { companyProps, lotProps, sampleProps };
+        const lotSampleProps = this.getSampleProperties(
+            dataServiceInputState.fclElements.samples.filter(
+                (s) => s.lot !== undefined,
+            ),
+        );
+
+        return { companyProps, lotProps, stationSampleProps, lotSampleProps };
     }
 
     private getLotProperties(
@@ -211,16 +227,23 @@ export class ReportConfigurationService {
     }
 
     private getSampleProperties(samples: SampleData[]): PropInfo[] {
-        const props = new Set<string>();
+        const prop2IsAvailableMap = new Map<string, boolean>();
         for (const sample of samples) {
-            Object.entries(sample)
-                .filter(([key, value]) => isSimpleType(value))
-                .forEach(([key]) => props.add(key));
+            getEntries(sample).forEach(([key, value]) =>
+                prop2IsAvailableMap.set(
+                    key,
+                    prop2IsAvailableMap.get(key) || value !== undefined,
+                ),
+            );
         }
-        const properties = Array.from(props).map((prop) => ({
-            prop: prop,
-            label: prop,
-        }));
+        const properties = Array.from(prop2IsAvailableMap).map(
+            ([prop, isAvailable]) => ({
+                prop: prop,
+                label: prop,
+                isDataUnavailable: !isAvailable,
+                warnings: isAvailable ? undefined : WARNING_DATA_UNAVAILABLE,
+            }),
+        );
         return sortProps(properties);
     }
 
