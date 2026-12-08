@@ -1,0 +1,53 @@
+@use "../../../../../assets/sass/base" as fcl;
+
+mat-card {
+    padding: 5px !important;
+    background-color: rgb(240 240 240);
+
+    mat-card-header {
+        padding: 5pt 5pt 0 !important;
+
+        .mat-mdc-card-title {
+            font-size: 14pt !important;
+            text-wrap: nowrap;
+
+            .fcl-card-title {
+                text-align: center;
+            }
+        }
+
+        justify-items: center;
+
+        ::ng-deep .mat-mdc-card-header-text {
+            margin: 0 auto;
+        }
+    }
+
+    mat-card-content {
+        padding: 5pt !important;
+    }
+
+    &.fcl-collapsible {
+        .mat-mdc-card-title {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+
+            mat-icon {
+                cursor: pointer;
+            }
+        }
+
+        ::ng-deep .mat-mdc-card-header-text {
+            width: 100%;
+        }
+
+        &.fcl-collapsed {
+            max-height: min-content !important;
+
+            mat-card-content {
+                display: none;
+            }
+        }
+    }
+}

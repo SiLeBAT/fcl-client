@@ -93,6 +93,9 @@ import { NgxDatatableAddSelectAllDirective } from "./shared/ngxdatatable-add-sel
 import { NgxDatatableMouseSelectFixDirective } from "./shared/ngxdatatable-mouse-select-fix";
 import { EdgeWidthEditViewComponent } from "./configuration/edge-width-edit-view/edge-width-edit-view.component";
 import { DataViewComponent } from "./components/dataview/dataview.component";
+import { DashboardCardLayoutComponent } from "./dashboard/components/dashboard-card-layout/dashboard-card-layout.component";
+import { DashboardContainerComponent } from "./dashboard/components/dashboard-container/dashboard-container.component";
+import { SimpleCountsCardViewComponent } from "./dashboard/components/simple-counts-card-view/simple-counts-card-view.component";
 
 @NgModule({
     imports: [
@@ -192,6 +195,9 @@ import { DataViewComponent } from "./components/dataview/dataview.component";
         RowCellViewComponent,
         PrefixEditorViewComponent,
         WarningIconViewComponent,
+        DashboardCardLayoutComponent,
+        DashboardContainerComponent,
+        SimpleCountsCardViewComponent,
     ],
     exports: [],
 })

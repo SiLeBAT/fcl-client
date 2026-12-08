@@ -1,0 +1,38 @@
+<fcl-dashboard-card-layout [cardTitle]="cardTitle">
+    <div class="fcl-rows-container">
+        <!--rows container-->
+        @for (row of rows; track $index) {
+            <div
+                class="fcl-row-container"
+                [class.fcl-use-primary-background]="usePrimaryBackground"
+            >
+                <!--row-->
+                <div class="fcl-row-label">{{ row.label }}</div>
+                <div class="fcl-count-container">
+                    <div class="fcl-count-row">
+                        <div class="fcl-count">
+                            <span [matTooltip]="row.countTooltip">{{
+                                row.count
+                            }}</span>
+                        </div>
+                        @if (showBracketColumn) {
+                            <div class="fcl-bracket"></div>
+                        }
+                    </div>
+                    @if (
+                        row.bracketCount !== undefined && row.bracketCount > 0
+                    ) {
+                        <div class="fcl-count-row">
+                            <div class="fcl-count">
+                                (<span [matTooltip]="row.bracketCountTooltip">{{
+                                    row.bracketCount
+                                }}</span>
+                            </div>
+                            <div class="fcl-bracket">)</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</fcl-dashboard-card-layout>

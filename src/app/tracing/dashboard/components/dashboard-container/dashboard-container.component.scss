@@ -1,0 +1,60 @@
+$fcl-margin: 5px;
+
+.fcl-coming-soon {
+    width: 100%;
+    padding: 30px 0;
+    text-align: center;
+}
+
+:host > div {
+    width: 100vw;
+    min-width: 100%;
+    height: 100%;
+    padding: $fcl-margin;
+
+    > :first-child {
+        display: grid;
+        grid-template-rows: min-content min-content 1fr 1fr;
+        gap: $fcl-margin;
+        width: min-content;
+        height: 100%;
+
+        > :nth-child(3),
+        > :nth-child(4) {
+            ::ng-deep mat-card {
+                height: 100%;
+            }
+        }
+    }
+
+    > :nth-child(2) {
+        // column 2 & 3 container
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $fcl-margin;
+        height: 100%;
+
+        > * {
+            // column 2, 3
+            > * {
+                max-height: 50%;
+                flex-shrink: 1;
+
+                .fcl-coming-soon {
+                    margin: 150px 0;
+                }
+            }
+        }
+    }
+}
+
+.fcl-column,
+.fcl-row {
+    display: flex;
+    gap: $fcl-margin;
+}
+
+.fcl-column {
+    flex-direction: column;
+}

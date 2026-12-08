@@ -15,8 +15,8 @@ import { PageBodyComponent } from "./presentation/page-body/page-body.component"
 import { AvatarContainerComponent } from "./container/avatar-container/avatar-container.component";
 import { AvatarComponent } from "./presentation/avatar/avatar.component";
 import { MainEntryHeaderComponent } from "./presentation/main-entry-header/main-entry-header.component";
-import { DashboardContainerComponent } from "./container/dashboard-container/dashboard-container.component";
-import { DashboardComponent } from "./presentation/dashboard/dashboard.component";
+// import { DashboardContainerComponent } from "./container/dashboard-container/dashboard-container.component";
+// import { DashboardComponent } from "./presentation/dashboard/dashboard.component";
 import { ExampleMenuComponent } from "./presentation/example-menu/example-menu.component";
 import { DialogOkCancelComponent } from "../tracing/dialog/dialog-ok-cancel/dialog-ok-cancel.component";
 import { StoreModule } from "@ngrx/store";
@@ -51,8 +51,8 @@ import { FilenameViewComponent } from "./presentation/filename-view/filename-vie
         AvatarContainerComponent,
         AvatarComponent,
         MainEntryHeaderComponent,
-        DashboardContainerComponent,
-        DashboardComponent,
+        // DashboardContainerComponent,
+        // DashboardComponent,
         LastChangeDisplayComponent,
         ExampleMenuComponent,
         DialogOkCancelComponent,

@@ -1,0 +1,51 @@
+@use "@angular/material" as mat;
+@use "../../../../../assets/sass/base" as fcl;
+
+:host > div {
+    flex: 1;
+    height: 100%;
+}
+
+.fcl-rows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5pt;
+}
+
+.fcl-row-container {
+    width: 100%;
+    color: fcl.$fcl-primary-color;
+    background-color: white;
+    border-style: solid;
+    border-color: var(--mat-card-outlined-outline-color);
+    border-width: 0.5pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5pt 10pt;
+    border-radius: 5pt;
+
+    &.fcl-use-primary-background {
+        background-color: fcl.$fcl-primary-color;
+        color: fcl.$fcl-primary-contrast-color;
+        border-color: fcl.$fcl-primary-color;
+    }
+}
+
+.fcl-count-container {
+    text-wrap: nowrap;
+}
+
+.fcl-count-row {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.fcl-count {
+    width: 50px;
+    text-align: right;
+}
+
+.fcl-count-bracket {
+    width: 5px;
+}

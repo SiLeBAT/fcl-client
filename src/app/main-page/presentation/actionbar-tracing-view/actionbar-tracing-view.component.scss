@@ -35,7 +35,7 @@
             transform-origin: center;
         }
 
-        .mdc-label {
+        ::ng-deep .mdc-label {
             -webkit-font-smoothing: auto;
         }
     }

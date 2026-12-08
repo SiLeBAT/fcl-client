@@ -6,11 +6,19 @@ import { MainTracingComponent } from "./components/main-tracing.component";
 import { environment } from "./../../environments/environment";
 import { DataViewComponent } from "./components/dataview/dataview.component";
 import { ModelIsLoadedGuard } from "./guards/model-is-loaded.guard";
+import { DashboardContainerComponent } from "./dashboard/components/dashboard-container/dashboard-container.component";
 
 const tracingRoutes: Routes = [
     {
         path: "tracing",
         component: MainTracingComponent,
+        canActivate: environment.serverless
+            ? mapToCanActivate([ModelIsLoadedGuard])
+            : mapToCanActivate([AuthGuard, ModelIsLoadedGuard]),
+    },
+    {
+        path: "dashboard",
+        component: DashboardContainerComponent,
         canActivate: environment.serverless
             ? mapToCanActivate([ModelIsLoadedGuard])
             : mapToCanActivate([AuthGuard, ModelIsLoadedGuard]),

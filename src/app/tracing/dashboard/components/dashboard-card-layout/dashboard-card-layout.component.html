@@ -1,0 +1,36 @@
+<mat-card
+    appearance="outlined"
+    [class.fcl-collapsible]="collapsible"
+    [class.fcl-collapsed]="collapsed"
+>
+    <mat-card-header>
+        <mat-card-title>
+            <div class="fcl-card-title">
+                @for (
+                    titleLine of titleLines;
+                    track $index;
+                    let index = $index
+                ) {
+                    @if (index > 0) {
+                        <br />
+                    }
+                    {{ titleLine }}
+                }
+            </div>
+            @if (collapsible) {
+                <div>
+                    <mat-icon (click)="collapsed = !collapsed">
+                        @if (collapsed) {
+                            expand_more
+                        } @else {
+                            expand_less
+                        }
+                    </mat-icon>
+                </div>
+            }
+        </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <ng-content></ng-content>
+    </mat-card-content>
+</mat-card>

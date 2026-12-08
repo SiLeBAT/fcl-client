@@ -37,7 +37,7 @@ export class NavBarViewComponent implements OnChanges {
             },
             {
                 label: "Dashboard",
-                disabled: true,
+                disabled: !this.isModelLoaded,
                 icon: "bar_chart",
                 link: "/dashboard",
             },

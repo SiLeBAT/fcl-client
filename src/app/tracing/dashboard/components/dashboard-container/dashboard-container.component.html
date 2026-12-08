@@ -1,0 +1,45 @@
+<div class="fcl-row">
+    <div>
+        <fcl-simple-counts-card-view
+            [cardTitle]="dashboardData.totalDatasetCardData.title"
+            [showBracketColumn]="dashboardData.showBracketColumn"
+            [rows]="dashboardData.totalDatasetCardData.rows"
+        ></fcl-simple-counts-card-view>
+        <fcl-simple-counts-card-view
+            [cardTitle]="dashboardData.outbreakCardData.title"
+            [showBracketColumn]="dashboardData.showBracketColumn"
+            [rows]="dashboardData.outbreakCardData.rows"
+            usePrimaryBackground="true"
+        ></fcl-simple-counts-card-view>
+        <fcl-dashboard-card-layout cardTitle="Contamination in\ncompanies">
+            <div class="fcl-coming-soon">Coming soon</div>
+        </fcl-dashboard-card-layout>
+        <fcl-dashboard-card-layout cardTitle="Contaminated\ndeliveries">
+            <div class="fcl-coming-soon">Coming soon</div>
+        </fcl-dashboard-card-layout>
+    </div>
+    <div>
+        <div class="fcl-column">
+            <fcl-dashboard-card-layout
+                cardTitle="Cases per Country plus companies present in supply chain"
+                collapsible="true"
+            >
+                <div class="fcl-coming-soon">Coming soon</div>
+            </fcl-dashboard-card-layout>
+            <fcl-dashboard-card-layout
+                cardTitle="Cases and case clusters by country"
+                collapsible="true"
+            >
+                <div class="fcl-coming-soon">Coming soon</div>
+            </fcl-dashboard-card-layout>
+        </div>
+        <div class="fcl-column">
+            <fcl-dashboard-card-layout cardTitle="Filter data by delivery date">
+                <div class="fcl-coming-soon">Coming soon</div>
+            </fcl-dashboard-card-layout>
+            <fcl-dashboard-card-layout>
+                <div class="fcl-coming-soon">Coming soon</div>
+            </fcl-dashboard-card-layout>
+        </div>
+    </div>
+</div>

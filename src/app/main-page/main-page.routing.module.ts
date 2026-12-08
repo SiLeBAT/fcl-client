@@ -14,14 +14,14 @@ const mainPageRoutes: Routes = [
         redirectTo: "users/login",
         pathMatch: "full",
     },
-    {
-        path: "dashboard",
-        redirectTo: "tracing",
-        // component: DashboardContainerComponent,
-        // canActivate: environment.serverless
-        //     ? undefined
-        //     : mapToCanActivate([AuthGuard]),
-    },
+    // {
+    //     path: "dashboard",
+    //     redirectTo: "tracing",
+    //     // component: DashboardContainerComponent,
+    //     // canActivate: environment.serverless
+    //     //     ? undefined
+    //     //     : mapToCanActivate([AuthGuard]),
+    // },
 ];
 
 @NgModule({
