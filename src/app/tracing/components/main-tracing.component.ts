@@ -79,26 +79,12 @@ export class MainTracingComponent implements OnInit, OnDestroy {
                 },
             ),
         );
-        this.subscriptions.push(
-            this.mainPageService.doOnSave.subscribe(
-                (fileNameWoExt: string) => this.onSave(fileNameWoExt),
-                (error) => {
-                    throw new Error(`error saving: ${error}`);
-                },
-            ),
-        );
     }
 
     onHome() {
         this.router.navigate(["/"]).catch((err) => {
             throw new Error(`Unable to navigate: ${err}`);
         });
-    }
-
-    onSave(fileNameWoExt: string) {
-        this.store.dispatch(
-            new ioActions.SaveFclDataMSA({ fileName: fileNameWoExt }),
-        );
     }
 
     onSaveImage() {

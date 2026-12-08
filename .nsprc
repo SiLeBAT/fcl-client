@@ -26,5 +26,13 @@
   "GHSA-w5hq-g745-h8pq": {
     "active": true,
     "notes": "v3(), v5(), and v6() API methods are not used here, only v4()."
+  },
+  "GHSA-c6wh-w8c3-cv3g": {
+    "active": true,
+    "notes": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces.\nJavascript has no file system access in browser environments."
+  },
+  "GHSA-2756-j7rr-9464": {
+    "active": true,
+    "notes": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass.\nJavascript has no file system access in browser environments."
   }
 }

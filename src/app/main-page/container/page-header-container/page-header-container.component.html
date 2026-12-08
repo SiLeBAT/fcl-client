@@ -1,11 +1,26 @@
-<fcl-page-header
-    class="fcl-toolbar-top-item fcl-toolbar-top-container"
-    [appName]="appName"
-    [tracingActive]="tracingActive$ | async"
-    [dashboardActive]="dashboardActive$ | async"
-    [loginActive]="loginActive$ | async"
-    [currentUser]="currentUser$ | async"
-    (toggleRightSideBar)="toggleRightSideBar($event)"
-    [isModelLoaded]="isModelLoaded$ | async"
->
-</fcl-page-header>
+<div>
+    <mat-toolbar color="primary" class="fcl-appbar">
+        <div class="fcl-appbar-left">
+            <fcl-title-view [appName]="appName"></fcl-title-view>
+            @if (isUserAuthorized$ | async) {
+                <fcl-navbar-view
+                    [isModelLoaded]="isModelLoaded$ | async"
+                ></fcl-navbar-view>
+            }
+        </div>
+        <div class="fcl-appbar-center">
+            @if (isModelLoaded$ | async) {
+                <fcl-filename-view
+                    [fileName]="fileName$ | async"
+                ></fcl-filename-view>
+            }
+        </div>
+        <div class="fcl-appbar-right">
+            <fcl-avatar-container></fcl-avatar-container>
+        </div>
+    </mat-toolbar>
+
+    @if (isActionBarActive) {
+        <fcl-actionbar-container></fcl-actionbar-container>
+    }
+</div>

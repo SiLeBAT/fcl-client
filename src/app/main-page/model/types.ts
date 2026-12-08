@@ -3,3 +3,11 @@ export interface ExampleData {
     path: string;
     children?: ExampleData[];
 }
+
+export interface NavBarItem {
+    label: string;
+    icon: string;
+    disabled: boolean;
+    link: string;
+    tooltip?: string;
+}

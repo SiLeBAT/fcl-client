@@ -1,0 +1,62 @@
+<div>
+    <!-- load example or data menues -->
+    <button
+        mat-button
+        matTooltip="Load Example Data"
+        data-cy="fcl-load-example-button"
+        [matMenuTriggerFor]="exampleMenuComponent.exampleDataMenu"
+    >
+        <mat-icon>wb_sunny</mat-icon>
+        Examples
+        <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+    </button>
+    <fcl-example-menu
+        #exampleMenuComponent
+        [exampleData]="exampleData"
+        (loadExampleDataFile)="onLoadExampleDataFile($event)"
+    >
+    </fcl-example-menu>
+    <input
+        type="file"
+        accept="FCL file (.json)"
+        class="fcl-fileinput"
+        id="modelFileInput"
+        (change)="onModelFileInput($event)"
+        #modelFileInput
+        data-cy="fcl-upload-model-fileinput"
+    />
+    <div #openUploadMenu="matMenuTrigger" [matMenuTriggerFor]="uploadMenu">
+        <button
+            mat-button
+            data-cy="fcl-upload-model-button"
+            matTooltip="Load data"
+            (click)="onSelectModelFileOpenMenu($event)"
+        >
+            <mat-icon>file_upload</mat-icon>
+            Load Data
+        </button>
+    </div>
+    <mat-menu #uploadMenu="matMenu">
+        <button mat-menu-item (click)="onSelectModelFile('json-fcl')">
+            FCL file (.json)
+        </button>
+        <button mat-menu-item (click)="onSelectModelFile('xlsx-all-in-one')">
+            FCL All-in-one template (.xlsx)
+        </button>
+        <button mat-menu-item (click)="onSelectModelFile('json-utx')">
+            UTX file (.json)
+            <span class="fcl-beta-marker">beta</span>
+        </button>
+    </mat-menu>
+
+    <button
+        mat-button
+        (click)="onDownloadDataFile()"
+        data-cy="fcl-download-model-button"
+        matTooltip="Save data"
+        [disabled]="!isModelLoaded"
+    >
+        <mat-icon>file_download</mat-icon>
+        Save Data
+    </button>
+</div>

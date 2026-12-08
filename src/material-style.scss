@@ -16,14 +16,17 @@
         white-space: pre-line;
         word-break: break-word;
     }
+
+    @include mat.toolbar-overrides(
+        (
+            standard-height: fcl.$toolbar-height,
+            mobile-height: fcl.$toolbar-height,
+        )
+    );
 }
 
 .mat-toolbar {
-    min-height: 56px !important;
-}
-
-.mat-toolbar-row {
-    height: 56px !important;
+    min-height: fcl.$toolbar-height !important;
 }
 
 .mat-mdc-card {

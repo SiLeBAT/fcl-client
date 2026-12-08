@@ -1,38 +1,29 @@
-<mat-toolbar class="fcl-toolbar-item fcl-toolbar-container" color="accent">
+<mat-toolbar color="accent">
     <fcl-last-change-display></fcl-last-change-display>
-
-    <div class="fcl-item">
-        <a mat-button href="https://www.bfr.bund.de" target="_blank">
-            <mat-icon>public</mat-icon>
-            <span class="mat-caption">
-                BfR - Bundesinstitut für Risikobewertung</span
-            >
-        </a>
-    </div>
-    <div class="fcl-item">
-        <a
-            mat-button
-            href="https://foodrisklabs.bfr.bund.de/foodrisk-labs/"
-            target="_blank"
+    <a mat-button href="https://www.bfr.bund.de" target="_blank">
+        <mat-icon>public</mat-icon>
+        <span class="mat-caption">
+            BfR - Bundesinstitut <br />für Risikobewertung</span
         >
-            <mat-icon>public</mat-icon>
-            <span class="mat-caption"> FoodRisk - Labs</span>
-        </a>
-    </div>
-    <div class="fcl-item">
-        <a
-            mat-button
-            target="_blank"
-            [routerLink]="['/content/dataprotectiondeclaration']"
-        >
-            <mat-icon>info</mat-icon>
-            <span class="mat-caption"> Data Protection Declaration</span>
-        </a>
-    </div>
-    <div class="fcl-item">
-        <a mat-button [routerLink]="['/content/help']" target="_blank">
-            <mat-icon>help_outline</mat-icon>
-            <span class="mat-caption"> Help</span>
-        </a>
-    </div>
+    </a>
+    <a
+        mat-button
+        href="https://foodrisklabs.bfr.bund.de/foodrisk-labs/"
+        target="_blank"
+    >
+        <mat-icon>public</mat-icon>
+        <span class="mat-caption"> FoodRisk <br />- Labs</span>
+    </a>
+    <a
+        mat-button
+        target="_blank"
+        [routerLink]="['/content/dataprotectiondeclaration']"
+    >
+        <mat-icon>info</mat-icon>
+        <span class="mat-caption"> Data Protection <br />Declaration</span>
+    </a>
+    <a mat-button [routerLink]="['/content/help']" target="_blank">
+        <mat-icon>help_outline</mat-icon>
+        <span class="mat-caption"> Help</span>
+    </a>
 </mat-toolbar>

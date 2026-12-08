@@ -1,0 +1,18 @@
+@use "../../../../assets/sass/base" as fcl;
+
+:host > div {
+    display: flex;
+    flex-wrap: nowrap;
+
+    .fcl-fileinput {
+        display: none;
+    }
+
+    .mat-mdc-button {
+        height: fcl.$header-actionbar-height;
+
+        &.mat-mdc-button-disabled {
+            opacity: fcl.$fcl-opacity--disabled;
+        }
+    }
+}

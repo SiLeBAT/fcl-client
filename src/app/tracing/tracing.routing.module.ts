@@ -4,11 +4,20 @@ import { Routes, RouterModule, mapToCanActivate } from "@angular/router";
 import { AuthGuard } from "./../user/guards/auth.guard";
 import { MainTracingComponent } from "./components/main-tracing.component";
 import { environment } from "./../../environments/environment";
+import { DataViewComponent } from "./components/dataview/dataview.component";
+import { ModelIsLoadedGuard } from "./guards/model-is-loaded.guard";
 
 const tracingRoutes: Routes = [
     {
         path: "tracing",
         component: MainTracingComponent,
+        canActivate: environment.serverless
+            ? mapToCanActivate([ModelIsLoadedGuard])
+            : mapToCanActivate([AuthGuard, ModelIsLoadedGuard]),
+    },
+    {
+        path: "data",
+        component: DataViewComponent,
         canActivate: environment.serverless
             ? undefined
             : mapToCanActivate([AuthGuard]),

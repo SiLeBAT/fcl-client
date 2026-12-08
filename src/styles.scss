@@ -208,15 +208,6 @@ fcl-highlighting {
     }
 }
 
-.fcl-page-header-container .mat-mdc-button {
-    &:disabled {
-        color: rgba(
-            fcl.$fcl-primary-contrast-color,
-            fcl.$fcl-opacity--disabled
-        );
-    }
-}
-
 .mat-mdc-select-panel.mdc-menu-surface.mdc-menu-surface--open.fcl-fit-content-panel {
     padding: 0;
     margin: 0;

@@ -1,0 +1,16 @@
+div {
+    font-size: 14px;
+    text-wrap: nowrap;
+}
+
+:host > div {
+    display: flex;
+    max-width: 100%;
+    overflow: hidden;
+
+    div:first-child {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        min-width: 10ch;
+    }
+}

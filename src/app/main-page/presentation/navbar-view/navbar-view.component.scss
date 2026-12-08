@@ -1,0 +1,12 @@
+@use "@angular/material" as mat;
+@use "../../../../assets/sass/base" as fcl;
+
+:host > div {
+    display: flex;
+    flex-wrap: nowrap;
+    height: 100%;
+
+    > fcl-navbar-item-view {
+        height: 100%;
+    }
+}

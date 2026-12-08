@@ -1,0 +1,9 @@
+:host > div {
+    display: flex;
+    justify-items: end;
+    width: 100%;
+
+    > :first-child {
+        margin-left: auto;
+    }
+}

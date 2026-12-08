@@ -245,6 +245,17 @@ export function reducer(
 
             return newState;
         }
+        case TracingActionTypes.ToggleConfigurationSideBarSOA: {
+            let newState: TracingState = {
+                ...state,
+                showConfigurationSideBar: !state.showConfigurationSideBar,
+                isConfSideBarOpening: !state.showConfigurationSideBar,
+            };
+
+            newState = updateStationAutoColumnsIfRequired(newState);
+
+            return newState;
+        }
         case TracingActionTypes.SetGraphTypeSOA:
             return {
                 ...state,

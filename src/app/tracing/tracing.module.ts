@@ -92,6 +92,7 @@ import { VisibilitySensorDirective } from "./graph/components/visibility-sensor.
 import { NgxDatatableAddSelectAllDirective } from "./shared/ngxdatatable-add-select-all.directive";
 import { NgxDatatableMouseSelectFixDirective } from "./shared/ngxdatatable-mouse-select-fix";
 import { EdgeWidthEditViewComponent } from "./configuration/edge-width-edit-view/edge-width-edit-view.component";
+import { DataViewComponent } from "./components/dataview/dataview.component";
 
 @NgModule({
     imports: [
@@ -112,6 +113,7 @@ import { EdgeWidthEditViewComponent } from "./configuration/edge-width-edit-view
     ],
     declarations: [
         MainTracingComponent,
+        DataViewComponent,
         DialogActionsComponent,
         DialogAlertComponent,
         DialogPromptComponent,

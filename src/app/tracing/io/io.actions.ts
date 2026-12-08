@@ -29,8 +29,7 @@ export class SaveFclDataMSA implements Action {
     readonly type = IOActionTypes.SaveFclDataMSA;
 
     constructor(
-        public payload: {
-            fileName?: string;
+        public payload?: {
             disableAnonymizationNote?: boolean;
         },
     ) {}

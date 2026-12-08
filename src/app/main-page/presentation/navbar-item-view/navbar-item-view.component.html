@@ -1,0 +1,10 @@
+<a
+    class="button"
+    [routerLink]="item.link"
+    routerLinkActive="fcl-active-link"
+    [matTooltip]="item.tooltip"
+    [class.fcl-disabled]="item.disabled"
+>
+    <mat-icon>{{ item.icon }}</mat-icon>
+    <div class="fcl-label">{{ item.label }}</div>
+</a>

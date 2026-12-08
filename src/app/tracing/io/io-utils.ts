@@ -49,3 +49,7 @@ export async function getTextFromUtf8EncodedFile(file: File): Promise<string> {
         );
     }
 }
+
+export function getFileNameWithoutSuffix(fileName: string): string {
+    return fileName.replace(/\.[^\.]+$/, "");
+}

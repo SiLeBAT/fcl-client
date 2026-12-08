@@ -3,9 +3,7 @@ import { Store, select } from "@ngrx/store";
 import * as fromTracing from "@app/tracing/state/tracing.reducers";
 import * as tracingSelectors from "@app/tracing/state/tracing.selectors";
 import * as tracingActions from "@app/tracing/state/tracing.actions";
-import * as tracingIOActions from "@app/tracing/io/io.actions";
-import * as fromEditor from "../../../graph-editor/state/graph-editor.reducer";
-import * as fromUser from "../../../user/state/user.reducer";
+import * as ioActions from "@app/tracing/io/io.actions";
 import * as _ from "lodash";
 import {
     GraphSettings,
@@ -28,41 +26,46 @@ import {
     DialogOkCancelData,
 } from "@app/tracing/dialog/dialog-ok-cancel/dialog-ok-cancel.component";
 import { Constants } from "@app/tracing/util/constants";
-import { ToolbarActionComponent } from "@app/main-page/presentation/toolbar-action/toolbar-action.component";
 import { IOService } from "@app/tracing/io/io.service";
 import { MAP_CONSTANTS } from "@app/tracing/util/map-constants";
-import { ShowDataImportWarningsMSA } from "@app/tracing/tracing.actions";
 import { ModelInputType } from "../../../tracing/io/model";
+import { ActionBarDataViewComponent } from "../../presentation/actionbar-data-view/actionbar-data-view.component";
+import { AlertService } from "@app/shared/services/alert.service";
 
 @Component({
-    selector: "fcl-toolbar-action-container",
-    templateUrl: "./toolbar-action-container.component.html",
-    styleUrls: ["./toolbar-action-container.component.scss"],
+    selector: "fcl-actionbar-container",
+    templateUrl: "./actionbar-container.component.html",
+    styleUrls: ["./actionbar-container.component.scss"],
     standalone: false,
 })
-export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
-    @ViewChild(ToolbarActionComponent)
-    toolbarActionComponent: ToolbarActionComponent;
+export class ActionBarContainerComponent implements OnInit, OnDestroy {
+    @ViewChild(ActionBarDataViewComponent)
+    dataActionBarComponent: ActionBarDataViewComponent;
 
     isModelLoaded$ = this.store.select(tracingSelectors.selectIsModelLoaded);
-    tracingActive$ = this.store.select(tracingSelectors.getTracingActive);
-    graphEditorActive$ = this.store.select(fromEditor.isActive);
-    currentUser$ = this.store.select(fromUser.getCurrentUser);
-    fileName$ = this.store.select(tracingSelectors.selectSourceFileName);
+    isTracingViewActive$ = this.store.select(tracingSelectors.getTracingActive);
+    mapSettings$ = this.store.select(tracingSelectors.selectMapSettings);
+    grapthType$ = this.store.select(tracingSelectors.selectGraphType);
+
     dataImportHasWarnings$ = this.store.select(
         tracingSelectors.selectImportHasWarnings,
     );
 
-    graphSettings: GraphSettings;
+    private graphSettings: GraphSettings;
     hasGisInfo = false;
     availableMaps: AvailableMaps;
 
     private componentActive: boolean = true;
 
+    get isDataViewActive(): boolean {
+        return window.location.href.endsWith("/data");
+    }
+
     constructor(
         private store: Store<fromTracing.State>,
         private mainPageService: MainPageService,
         private dataService: DataService,
+        private alertService: AlertService,
         private ioService: IOService,
         public dialog: MatDialog,
     ) {}
@@ -109,11 +112,11 @@ export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
 
     onSelectModelFileOpenMenu() {
         this.checkConditionsAndLoadFile(() => {
-            this.toolbarActionComponent.openSelectModelFileMenu();
+            this.dataActionBarComponent.openSelectModelFileMenu();
         });
     }
 
-    loadModelFile({
+    onLoadModelFile({
         fileList,
         type,
     }: {
@@ -127,13 +130,13 @@ export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
         this.checkConditionsAndLoadFile(() => this.loadFile(exampleData.path));
     }
 
-    setGraphType(graphType: GraphType) {
+    onSetGraphType(graphType: GraphType) {
         this.store.dispatch(
             new tracingActions.SetGraphTypeSOA({ graphType: graphType }),
         );
     }
 
-    setMapSettings(mapSettings: MapSettings) {
+    onSetMapSettings(mapSettings: MapSettings) {
         this.store.dispatch(
             new tracingActions.SetMapSettingsSOA({ mapSettings: mapSettings }),
         );
@@ -141,12 +144,12 @@ export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
 
     onLoadShapeFile(fileList: FileList) {
         this.store.dispatch(
-            new tracingIOActions.LoadShapeFileMSA({ dataSource: fileList }),
+            new ioActions.LoadShapeFileMSA({ dataSource: fileList }),
         );
     }
 
-    onDownloadFile(fileName: string) {
-        this.mainPageService.onSave(fileName);
+    onDownloadFile() {
+        this.store.dispatch(new ioActions.SaveFclDataMSA());
     }
 
     onSaveImage() {
@@ -157,8 +160,8 @@ export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
         this.mainPageService.onROALayout();
     }
 
-    onOpenWarningsDialog() {
-        this.store.dispatch(new ShowDataImportWarningsMSA());
+    onToggleRightSideBar() {
+        this.store.dispatch(new tracingActions.ToggleConfigurationSideBarSOA());
     }
 
     ngOnDestroy() {
@@ -186,24 +189,29 @@ export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
                             )
                             .then((dataHasChanged: boolean) => {
                                 if (dataHasChanged) {
-                                    const dialogRef: MatDialogRef<
-                                        DialogOkCancelComponent,
-                                        any
-                                    > = this.openConfirmDiscardChangesDialog();
+                                    this.getModelname().then((modelName) => {
+                                        const dialogRef: MatDialogRef<
+                                            DialogOkCancelComponent,
+                                            any
+                                        > =
+                                            this.openConfirmDiscardChangesDialog(
+                                                modelName!,
+                                            );
 
-                                    if (dialogRef !== null) {
-                                        dialogRef
-                                            .afterClosed()
-                                            // eslint-disable-next-line rxjs/no-nested-subscribe
-                                            .subscribe((result) => {
-                                                if (
-                                                    result ===
-                                                    Constants.DIALOG_OK
-                                                ) {
-                                                    loadFun();
-                                                }
-                                            });
-                                    }
+                                        if (dialogRef !== null) {
+                                            dialogRef
+                                                .afterClosed()
+                                                // eslint-disable-next-line rxjs/no-nested-subscribe
+                                                .subscribe((result) => {
+                                                    if (
+                                                        result ===
+                                                        Constants.DIALOG_OK
+                                                    ) {
+                                                        loadFun();
+                                                    }
+                                                });
+                                        }
+                                    });
                                 } else {
                                     loadFun();
                                 }
@@ -220,20 +228,26 @@ export class ToolbarActionContainerComponent implements OnInit, OnDestroy {
 
     private loadFile(dataSource: string | FileList, type?: ModelInputType) {
         this.store.dispatch(
-            new tracingIOActions.LoadFclDataMSA({
+            new ioActions.LoadFclDataMSA({
                 dataSource: dataSource,
                 type: type,
             }),
         );
     }
 
-    private openConfirmDiscardChangesDialog(): MatDialogRef<
-        DialogOkCancelComponent,
-        any
-    > {
+    private async getModelname(): Promise<string | null> {
+        return this.store
+            .pipe(select(tracingSelectors.selectModelName), take(1))
+            .toPromise();
+    }
+
+    private openConfirmDiscardChangesDialog(
+        modelName: string,
+    ): MatDialogRef<DialogOkCancelComponent, any> {
         const dialogData: DialogOkCancelData = {
             title: "Save / Discard Data Changes?",
-            content1: `Do you want to save the changes you made to "${this.toolbarActionComponent.getFileNameWoExt()}" ?`,
+            // content1: `Do you want to save the changes you made to "${this.dataActionBarComponent.getFileNameWoExt()}" ?`,
+            content1: `Do you want to save the changes you made to "${modelName}" ?`,
             content2: "Your changes will be lost, if you do not save them.",
             cancel: Constants.DIALOG_CANCEL,
             ok: Constants.DIALOG_DONT_SAVE,

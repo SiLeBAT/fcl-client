@@ -103,6 +103,12 @@ export const selectSourceFileName = createSelector(
     (fclData) => fclData?.source?.name ?? null,
 );
 
+export const selectModelName = createSelector(
+    selectSourceFileName,
+    (fileName) =>
+        fileName === null ? null : fileName.replace(/\.[^\.]+$/, ""),
+);
+
 export const getMakeElementsInvisibleInputState = createSelector(
     selectHighlightingSettings,
     getSelectedElements,
@@ -257,6 +263,12 @@ const selectTileServer = createSelector(
 const selectMapType = createSelector(
     getGraphSettings,
     (graphSettings) => graphSettings.mapType,
+);
+
+export const selectMapSettings = createSelector(
+    selectTileServer,
+    selectMapType,
+    (tileServer, mapType) => ({ tileServer: tileServer, mapType: mapType }),
 );
 
 const selectShapeFileData = createSelector(

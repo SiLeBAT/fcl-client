@@ -13,6 +13,8 @@
         "body"
         "footer";
     height: 100vh;
+    width: 100vw;
+    min-width: 650px;
 }
 
 .fcl-page-header-item {
@@ -33,8 +35,10 @@
     display: flex;
 }
 
-.fcl-page-header-container {
-    min-width: 1296px;
+.fcl-page-header-container,
+.fcl-page-footer-container {
+    width: 100vw;
+    min-width: 100%;
 }
 
 .fcl-page-body-item {

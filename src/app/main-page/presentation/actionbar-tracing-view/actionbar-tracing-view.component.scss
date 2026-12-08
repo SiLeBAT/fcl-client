@@ -1,0 +1,78 @@
+@use "@angular/material" as mat;
+@use "../../../../assets/sass/base" as fcl;
+
+:host > div {
+    display: flex;
+    flex-wrap: nowrap;
+
+    @include mat.button-overrides(
+        (
+            text-container-height: fcl.$header-actionbar-height,
+        )
+    );
+
+    .fcl-fileinput {
+        display: none;
+    }
+
+    .mat-mdc-radio-button {
+        font-weight: 400;
+        padding-right: fcl.$single-space;
+
+        @include mat.radio-density(-6);
+        @include mat.radio-overrides(
+            (
+                label-text-size: 14px,
+            )
+        );
+
+        &:has(+ .fcl-map-type-select) {
+            padding-right: fcl.$half-space;
+        }
+
+        ::ng-deep .mdc-radio {
+            transform: scale(0.9);
+            transform-origin: center;
+        }
+    }
+
+    .fcl-graph-type {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+
+        .fcl-graph-type-button {
+            &:has(.fcl-map-type-select) {
+                padding-right: 1ch;
+
+                .fcl-map-type-select {
+                    width: 1rem;
+
+                    ::ng-deep .mat-mdc-select-value {
+                        // hide map type selection
+                        visibility: hidden;
+                    }
+                }
+            }
+
+            &:has(.mdc-radio--disabled) {
+                opacity: fcl.$fcl-opacity--disabled;
+            }
+        }
+    }
+
+    .fcl-beta-marker-wrapper {
+        display: inline-block;
+        margin-left: -2.5ch;
+        margin-right: -0.5ch;
+
+        .fcl-beta-marker {
+            bottom: 0.9em;
+            display: block;
+            position: relative;
+            left: 0;
+            line-height: 1.2em;
+            margin-left: 0;
+        }
+    }
+}

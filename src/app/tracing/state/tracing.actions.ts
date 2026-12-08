@@ -42,6 +42,7 @@ export enum TracingActionTypes {
     GenerateVisioLayoutSuccess = "[Tracing] Generate Visio Layout Success",
     ShowGraphSettingsSOA = "[Tracing] Show Graph Settings",
     ShowConfigurationSideBarSOA = "[Tracing] Show Configuration Settings",
+    ToggleConfigurationSideBarSOA = "[Tracing] Toggle Configuration Settings Sidebar",
     ShowTableSettingsSOA = "[Tracing] Show Table Settings",
     SetGraphTypeSOA = "[Tracing] Set Graph Type",
     SetMapSettingsSOA = "[Tracing] Set Map Settings",
@@ -146,6 +147,10 @@ export class ShowConfigurationSideBarSOA implements Action {
     readonly type = TracingActionTypes.ShowConfigurationSideBarSOA;
 
     constructor(public payload: { showConfigurationSideBar: boolean }) {}
+}
+
+export class ToggleConfigurationSideBarSOA implements Action {
+    readonly type = TracingActionTypes.ToggleConfigurationSideBarSOA;
 }
 
 export class ShowTableSettingsSOA implements Action {
@@ -444,6 +449,7 @@ export type TracingActions =
     | GenerateVisioLayoutSuccess
     | ShowGraphSettingsSOA
     | ShowConfigurationSideBarSOA
+    | ToggleConfigurationSideBarSOA
     | ShowTableSettingsSOA
     | SetSchemaGraphLayoutSOA
     | SetGisGraphLayoutSOA

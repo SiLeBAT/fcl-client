@@ -1,13 +1,24 @@
 @use "@angular/material" as mat;
 @use "../../../../assets/sass/base" as fcl;
 
-.fcl-toolbar-item {
+mat-toolbar {
     flex: 1;
+    display: flex;
+    justify-content: space-between;
 
     @include mat.elevation(fcl.$fcl-toolbar-elevation);
 }
 
-.fcl-toolbar-container {
-    display: flex;
-    justify-content: space-between;
+.mat-caption {
+    line-height: 1.3;
+    display: inline-block;
+}
+
+@media (width >= 900px) {
+    // the width is sufficiently big to discard the linebreaks
+    // line breaks are used instead of text wrapping
+    // because text wrappings cause different spacings between the items
+    br {
+        display: none;
+    }
 }

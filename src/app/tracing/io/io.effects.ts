@@ -40,6 +40,7 @@ import {
     DialogIssueReportData,
 } from "../dialog/dialog-issue-report/dialog-issue-report.component";
 import { snapdom } from "@zumer/snapdom";
+import { getFileNameWithoutSuffix } from "./io-utils";
 
 @Injectable()
 export class IOEffects {
@@ -221,7 +222,7 @@ export class IOEffects {
                 mergeMap(([action, fclData, dataServiceState]) =>
                     from(this.ioService.getExportData(fclData)).pipe(
                         mergeMap((exportData) => {
-                            if (!action.payload.disableAnonymizationNote) {
+                            if (!action.payload?.disableAnonymizationNote) {
                                 const anoIsActive =
                                     this.dataService.getData(
                                         dataServiceState,
@@ -272,13 +273,8 @@ export class IOEffects {
                                     [JSON.stringify(exportData)],
                                     { type: "application/json" },
                                 );
-                                let fileName: string = "data.json";
-                                if (
-                                    fileName !== undefined ||
-                                    fileName !== null
-                                ) {
-                                    fileName = `${action.payload.fileName}.json`;
-                                }
+                                const fallbackFileName = "data.json";
+                                const fileName = `${getFileNameWithoutSuffix(fclData.source.name ?? fallbackFileName)}.json`;
 
                                 const url = window.URL.createObjectURL(blob);
 

@@ -1,8 +1,73 @@
-.fcl-toolbar-top-item {
-    flex: 1;
-}
+@use "@angular/material" as mat;
+@use "../../../../assets/sass/base" as fcl;
 
-.fcl-toolbar-top-container {
-    display: flex;
-    min-width: 0;
+:host > div {
+    width: 100%;
+
+    @include mat.elevation(fcl.$fcl-toolbar-elevation);
+
+    .fcl-appbar {
+        @include mat.toolbar-overrides(
+            (
+                standard-height: fcl.$header-appbar-height,
+                mobile-height: fcl.$header-appbar-height,
+            )
+        );
+
+        gap: fcl.$single-space;
+        width: 100%;
+
+        > * {
+            display: flex;
+            place-items: center;
+            flex-wrap: nowrap;
+            gap: fcl.$single-space;
+        }
+
+        .fcl-appbar-left {
+            height: 100%;
+            justify-self: left;
+
+            fcl-navbar-view {
+                height: 100%;
+                margin-left: 6pt;
+            }
+        }
+
+        .fcl-appbar-center {
+            display: flex;
+            justify-self: center;
+            margin-left: auto;
+            margin-right: auto;
+            overflow-x: hidden;
+
+            fcl-filename-view {
+                overflow-x: hidden;
+                display: flex;
+            }
+        }
+
+        .fcl-appbar-right {
+            justify-self: right;
+
+            // substracts the icon margin of the avatar container
+            margin-right: -12px;
+
+            &:has(a) {
+                // avatar container contains an a element, substract the material padding instead
+                margin-right: calc(
+                    -1 * var(--mat-button-text-with-icon-horizontal-padding, 16px)
+                );
+            }
+        }
+    }
+
+    fcl-actionbar-container {
+        background-color: fcl.$bg-actionbar;
+        height: fcl.$header-actionbar-height;
+        display: flex;
+        justify-items: end;
+        width: 100%;
+        padding: 0 fcl.$single-space;
+    }
 }

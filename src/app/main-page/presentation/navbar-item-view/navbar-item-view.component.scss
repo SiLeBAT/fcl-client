@@ -1,0 +1,42 @@
+@use "../../../../assets/sass/base" as fcl;
+
+span {
+    padding: fcl.$fcl-toolbar-padding;
+}
+
+a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 fcl.$single-space;
+    text-decoration: none;
+    color: fcl.$fcl-primary-contrast-color;
+    height: 100%;
+
+    &.fcl-disabled {
+        pointer-events: none;
+        opacity: fcl.$fcl-opacity--disabled;
+    }
+
+    &:hover {
+        background-color: rgba(0 0 0 / 0.05);
+    }
+
+    &.fcl-active-link {
+        background-color: fcl.$fcl-primary-contrast-color;
+        color: fcl.$fcl-primary-color;
+    }
+
+    .fcl-label {
+        padding-top: 2px;
+        font-size: 12px;
+        line-height: 12px;
+    }
+
+    .mat-icon {
+        font-size: 36px;
+        height: 36px;
+        width: 36px;
+    }
+}

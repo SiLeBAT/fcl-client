@@ -1,0 +1,24 @@
+<div>
+    @if (isDataViewActive) {
+        <fcl-actionbar-data-view
+            [isModelLoaded]="isModelLoaded$ | async"
+            (loadModelFile)="onLoadModelFile($event)"
+            (selectModelFileOpenMenu)="onSelectModelFileOpenMenu()"
+            (loadExampleDataFile)="onLoadExampleDataFile($event)"
+            (downloadFile)="onDownloadFile()"
+        ></fcl-actionbar-data-view>
+    } @else if (isTracingViewActive$ | async) {
+        <fcl-actionbar-tracing-view
+            [hasGisInfo]="hasGisInfo"
+            [mapSettings]="mapSettings$ | async"
+            [availableMaps]="availableMaps"
+            (saveImage)="onSaveImage()"
+            (openRoaLayout)="onOpenRoaLayout()"
+            (toggleRightSidebar)="onToggleRightSideBar()"
+            (graphTypeChange)="onSetGraphType($event)"
+            (mapSettingsChange)="onSetMapSettings($event)"
+            (loadShapeFile)="onLoadShapeFile($event)"
+        >
+        </fcl-actionbar-tracing-view>
+    }
+</div>
