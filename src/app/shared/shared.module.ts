@@ -10,6 +10,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { SingleCenterCardLayoutComponent } from "./presentation/single-center-card-layout/single-center-card-layout.component";
 import { DisableSubscriptWrapperTabFocusDirective } from "./directives/disable-subscript-wrapper-tab-focus";
 import { FocusAfterViewInitDirective } from "./directives/focus-after-view-init";
+import { IgnoreLinebreaksOnCopyDirective } from "./directives/ignore-linebreaks-on-copy";
 
 @NgModule({
     imports: [CommonModule, MaterialModule, DragDropModule],
@@ -19,6 +20,7 @@ import { FocusAfterViewInitDirective } from "./directives/focus-after-view-init"
         SingleCenterCardLayoutComponent,
         DisableSubscriptWrapperTabFocusDirective,
         FocusAfterViewInitDirective,
+        IgnoreLinebreaksOnCopyDirective,
     ],
     exports: [
         FormsModule,
@@ -31,6 +33,7 @@ import { FocusAfterViewInitDirective } from "./directives/focus-after-view-init"
         SingleCenterCardLayoutComponent,
         DisableSubscriptWrapperTabFocusDirective,
         FocusAfterViewInitDirective,
+        IgnoreLinebreaksOnCopyDirective,
     ],
 })
 export class SharedModule {}

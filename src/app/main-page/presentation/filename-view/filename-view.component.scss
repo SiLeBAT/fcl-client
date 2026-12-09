@@ -1,16 +1,18 @@
-div {
-    font-size: 14px;
-    text-wrap: nowrap;
-}
-
 :host > div {
     display: flex;
     max-width: 100%;
     overflow: hidden;
+    font-size: 14px;
+    flex-wrap: nowrap;
 
-    div:first-child {
+    > div {
+        white-space: nowrap;
+    }
+
+    > :first-child {
         text-overflow: ellipsis;
         overflow: hidden;
-        min-width: 10ch;
+        white-space: nowrap;
+        min-width: min(10ch, max-content);
     }
 }
