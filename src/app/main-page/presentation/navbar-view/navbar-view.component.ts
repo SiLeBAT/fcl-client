@@ -32,7 +32,7 @@ export class NavBarViewComponent implements OnChanges {
             {
                 label: "Tracing View",
                 disabled: !this.isModelLoaded,
-                icon: "scatter_plot",
+                svg: "fcl-tracing-tab",
                 link: "/tracing",
             },
             {

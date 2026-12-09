@@ -5,6 +5,10 @@
     [matTooltip]="item.tooltip"
     [class.fcl-disabled]="item.disabled"
 >
-    <mat-icon>{{ item.icon }}</mat-icon>
+    @if (item.icon !== undefined) {
+        <mat-icon>{{ item.icon }}</mat-icon>
+    } @else if (item.svg !== undefined) {
+        <mat-icon svgIcon="{{ item.svg }}"></mat-icon>
+    }
     <div class="fcl-label">{{ item.label }}</div>
 </a>

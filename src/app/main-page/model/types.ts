@@ -6,7 +6,8 @@ export interface ExampleData {
 
 export interface NavBarItem {
     label: string;
-    icon: string;
+    icon?: string;
+    svg?: string;
     disabled: boolean;
     link: string;
     tooltip?: string;
