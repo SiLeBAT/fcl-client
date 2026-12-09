@@ -45,7 +45,7 @@ export class ActionBarContainerComponent implements OnInit, OnDestroy {
     isModelLoaded$ = this.store.select(tracingSelectors.selectIsModelLoaded);
     isTracingViewActive$ = this.store.select(tracingSelectors.getTracingActive);
     mapSettings$ = this.store.select(tracingSelectors.selectMapSettings);
-    grapthType$ = this.store.select(tracingSelectors.selectGraphType);
+    graphType$ = this.store.select(tracingSelectors.selectGraphType);
 
     dataImportHasWarnings$ = this.store.select(
         tracingSelectors.selectImportHasWarnings,

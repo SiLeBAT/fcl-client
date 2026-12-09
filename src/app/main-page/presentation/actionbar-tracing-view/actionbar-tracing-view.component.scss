@@ -4,6 +4,7 @@
 :host > div {
     display: flex;
     flex-wrap: nowrap;
+    gap: fcl.$half-space;
 
     @include mat.button-overrides(
         (

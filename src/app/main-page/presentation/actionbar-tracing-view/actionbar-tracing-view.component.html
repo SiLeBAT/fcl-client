@@ -1,12 +1,12 @@
 <div>
     <div class="fcl-graph-type">
         <mat-radio-group
-            [ngModel]="graphType"
-            (ngModelChange)="onSetGraphType($event)"
+            [value]="graphType"
+            (change)="onSetGraphType($event.value)"
         >
             <mat-radio-button
                 class="fcl-graph-type-button"
-                [value]="'Graph'"
+                [value]="GraphType.GRAPH"
                 matTooltip="Show Schematic Graph"
                 color="color"
             >
@@ -23,7 +23,7 @@
             />
             <span class="fcl-graph-type-button">
                 <mat-radio-button
-                    [value]="'GIS'"
+                    [value]="GraphType.GIS"
                     [disabled]="!hasGisInfo"
                     [matTooltip]="!hasGisInfo ? '' : 'Show Map Graph'"
                     color="color"

@@ -3,6 +3,7 @@
 :host > div {
     display: flex;
     flex-wrap: nowrap;
+    gap: fcl.$half-space;
 
     .fcl-fileinput {
         display: none;
@@ -13,6 +14,10 @@
 
         &.mat-mdc-button-disabled {
             opacity: fcl.$fcl-opacity--disabled;
+        }
+
+        .fcl-open-example-menu-trigger {
+            margin-right: -4px;
         }
     }
 }

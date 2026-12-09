@@ -9,6 +9,7 @@
         ></fcl-actionbar-data-view>
     } @else if (isTracingViewActive$ | async) {
         <fcl-actionbar-tracing-view
+            [graphType]="graphType$ | async"
             [hasGisInfo]="hasGisInfo"
             [mapSettings]="mapSettings$ | async"
             [availableMaps]="availableMaps"

@@ -25,9 +25,9 @@ import { ExampleData } from "../../model/types";
 export class ActionBarTracingViewComponent {
     @ViewChild("shapeFileInput") shapeFileInput: ElementRef<HTMLInputElement>;
 
-    @Input() graphType: GraphType;
+    @Input() graphType = GraphType.GRAPH;
     @Input() mapSettings: MapSettings;
-    @Input() hasGisInfo: boolean;
+    @Input() hasGisInfo = false;
     @Input() availableMaps: AvailableMaps;
 
     @Output() toggleRightSidebar = new EventEmitter<void>();
@@ -37,7 +37,8 @@ export class ActionBarTracingViewComponent {
     @Output() graphTypeChange = new EventEmitter<GraphType>();
     @Output() mapSettingsChange = new EventEmitter<Partial<MapSettings>>();
 
-    graphTypes = Constants.GRAPH_TYPES;
+    readonly GraphType = GraphType;
+
     selectedMapOption: string;
     exampleData: ExampleData[] = Constants.EXAMPLE_DATA_FILE_STRUCTURE;
 

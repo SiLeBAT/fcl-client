@@ -5,7 +5,7 @@ import * as _ from "lodash";
 import { DashboardData } from "./data.model";
 
 function count<T>(arr: T[], predicate: (v: T) => boolean): number {
-    return arr.reduce((pV, cV) => (predicate(cV) ? 1 : 0), 0);
+    return arr.reduce((pV, cV) => pV + (predicate(cV) ? 1 : 0), 0);
 }
 
 @Injectable({

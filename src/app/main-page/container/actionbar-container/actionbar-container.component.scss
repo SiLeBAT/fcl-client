@@ -1,4 +1,17 @@
+@use "@angular/material" as mat;
+
 :host > div {
+    @include mat.button-overrides(
+        (
+            text-label-text-weight: 500,
+        )
+    );
+    @include mat.radio-overrides(
+        (
+            label-text-weight: 500,
+        )
+    );
+
     display: flex;
     justify-items: end;
     width: 100%;
