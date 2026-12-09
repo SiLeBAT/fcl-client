@@ -34,6 +34,10 @@
             transform: scale(0.9);
             transform-origin: center;
         }
+
+        .mdc-label {
+            -webkit-font-smoothing: auto;
+        }
     }
 
     .fcl-graph-type {
@@ -46,6 +50,12 @@
                 padding-right: 1ch;
 
                 .fcl-map-type-select {
+                    @include mat.select-overrides(
+                        (
+                            enabled-arrow-color: fcl.$fcl-primary-contrast-color,
+                        )
+                    );
+
                     width: 1rem;
 
                     ::ng-deep .mat-mdc-select-value {

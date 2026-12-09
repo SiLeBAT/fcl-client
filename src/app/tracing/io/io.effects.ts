@@ -41,6 +41,7 @@ import {
 } from "../dialog/dialog-issue-report/dialog-issue-report.component";
 import { snapdom } from "@zumer/snapdom";
 import { getFileNameWithoutSuffix } from "./io-utils";
+import { Router } from "@angular/router";
 
 @Injectable()
 export class IOEffects {
@@ -51,6 +52,7 @@ export class IOEffects {
         private dialog: MatDialog,
         private dataService: DataService,
         private store: Store<fromTracing.State>,
+        private router: Router,
     ) {}
 
     loadFclDataMSA$ = createEffect(() =>
@@ -90,14 +92,21 @@ export class IOEffects {
                                 },
                             ),
                     ),
-                    concatMap((result: FclData) =>
-                        of(
+                    concatMap((result: FclData) => {
+                        this.store.dispatch(
                             new tracingStateActions.LoadFclDataSuccessSOA({
                                 fclData: result,
                             }),
+                        );
+                        this.router.navigate(["/tracing"]).catch((err) => {
+                            this.alertService.error(
+                                `Unable to navigate to graph editor: ${err}`,
+                            );
+                        });
+                        return of(
                             new tracingEffectActions.SetLastUnchangedJsonDataExtractMSA(),
-                        ),
-                    ),
+                        );
+                    }),
                     catchError((error) => {
                         let errorToasterMsgs: string[] = [
                             ERROR_TEXTS.dataUploadFailed,

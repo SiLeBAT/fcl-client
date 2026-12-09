@@ -1,5 +1,5 @@
 <div>
-    <mat-toolbar color="primary" class="fcl-appbar">
+    <div class="fcl-appbar">
         <div class="fcl-appbar-left">
             <fcl-title-view [appName]="appName"></fcl-title-view>
             @if (isUserAuthorized$ | async) {
@@ -18,7 +18,7 @@
         <div class="fcl-appbar-right">
             <fcl-avatar-container></fcl-avatar-container>
         </div>
-    </mat-toolbar>
+    </div>
 
     @if (isActionBarActive) {
         <fcl-actionbar-container></fcl-actionbar-container>
