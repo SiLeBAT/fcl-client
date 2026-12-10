@@ -1,9 +1,8 @@
 export interface SimpleCountsCardRow {
     label: string;
+    tooltip: string;
     count: number;
-    countTooltip: string;
     bracketCount?: number;
-    bracketCountTooltip?: string;
 }
 
 export interface SimpleCountsCardData {
@@ -12,14 +11,7 @@ export interface SimpleCountsCardData {
 }
 
 export interface DashboardData {
-    // simpleCountsCardData: SimpleCountsCardData[];
     showBracketColumn: boolean;
     totalDatasetCardData: SimpleCountsCardData;
     outbreakCardData: SimpleCountsCardData;
-    // rawStationCount: number;
-    // rawDeliveryCount: number;
-    // outbreakStationCount: number;
-    // outbreakMemberStationCount: number;
-    // outbreakDeliveryCount: number;
-    // outbreakMergedDeliveryCount: number;
 }

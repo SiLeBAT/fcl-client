@@ -27,11 +27,6 @@ export class DashboardService {
             graphData.tracingPropsUpdatedFlag !==
             this.lastState.tracingPropsUpdatedFlag
         ) {
-            const mergedDeliveries = new Set(
-                graphData.edgeData
-                    .map((e) => (e.deliveries.length > 1 ? e.deliveries : []))
-                    .flat(2),
-            );
             const rawStationCount = state.fclElements.stations.length;
             const rawDeliveryCount = state.fclElements.deliveries.length;
             const outbreakStationCount = count(
@@ -44,30 +39,23 @@ export class DashboardService {
             );
             const outbreakDeliveryCount = count(
                 graphData.deliveries,
-                (d) => d.outbreak && !d.invisible && !mergedDeliveries.has(d),
-            );
-            const outbreakMergedDeliveryCount = count(
-                graphData.deliveries,
-                (d) => d.outbreak && !d.invisible && mergedDeliveries.has(d),
+                (d) => d.outbreak && !d.invisible,
             );
 
             const newData: DashboardData = {
-                showBracketColumn:
-                    outbreakMemberStationCount > 0 ||
-                    outbreakMergedDeliveryCount > 0,
+                showBracketColumn: outbreakMemberStationCount > 0,
                 totalDatasetCardData: {
                     title: "Total dataset",
                     rows: [
                         {
                             label: "Stations",
                             count: rawStationCount,
-                            countTooltip:
-                                "Total number of stations in the dataset.",
+                            tooltip: "Total number of stations in the dataset.",
                         },
                         {
                             label: "Deliveries",
                             count: rawDeliveryCount,
-                            countTooltip:
+                            tooltip:
                                 "Total number of deliveries in the dataset.",
                         },
                     ],
@@ -78,20 +66,18 @@ export class DashboardService {
                         {
                             label: "Stations",
                             count: outbreakStationCount,
-                            countTooltip:
-                                "Total number of stations marked as outbreak.",
                             bracketCount: outbreakMemberStationCount,
-                            bracketCountTooltip:
-                                "The number in brackets represents stations marked as outbreak which are in metastations and thus not visible.",
+                            tooltip:
+                                "Total number of stations marked as outbreak." +
+                                (outbreakMemberStationCount === 0
+                                    ? ""
+                                    : "\nThe number in brackets represents stations marked as outbreak which are in metastations and thus not visible."),
                         },
                         {
                             label: "Deliveries",
                             count: outbreakDeliveryCount,
-                            countTooltip:
+                            tooltip:
                                 "Total number of deliveries marked as outbreak.",
-                            bracketCount: outbreakMemberStationCount,
-                            bracketCountTooltip:
-                                "The number in brackets represents deliveries marked as outbreak which are merged and thus not visible.",
                         },
                     ],
                 },

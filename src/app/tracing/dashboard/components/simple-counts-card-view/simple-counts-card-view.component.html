@@ -5,16 +5,13 @@
             <div
                 class="fcl-row-container"
                 [class.fcl-use-primary-background]="usePrimaryBackground"
+                [matTooltip]="row.tooltip"
             >
                 <!--row-->
                 <div class="fcl-row-label">{{ row.label }}</div>
                 <div class="fcl-count-container">
                     <div class="fcl-count-row">
-                        <div class="fcl-count">
-                            <span [matTooltip]="row.countTooltip">{{
-                                row.count
-                            }}</span>
-                        </div>
+                        <div class="fcl-count">{{ row.count }}</div>
                         @if (showBracketColumn) {
                             <div class="fcl-bracket"></div>
                         }
@@ -23,11 +20,7 @@
                         row.bracketCount !== undefined && row.bracketCount > 0
                     ) {
                         <div class="fcl-count-row">
-                            <div class="fcl-count">
-                                (<span [matTooltip]="row.bracketCountTooltip">{{
-                                    row.bracketCount
-                                }}</span>
-                            </div>
+                            <div class="fcl-count">({{ row.bracketCount }}</div>
                             <div class="fcl-bracket">)</div>
                         </div>
                     }
