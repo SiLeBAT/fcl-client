@@ -32,11 +32,8 @@ import { EditHighlightingService } from "./configuration/edit-highlighting.servi
 import { GraphService } from "./graph/graph.service";
 import { TableService } from "./services/table.service";
 import { IOService } from "./io/io.service";
-import {
-    DialogImportWarningsComponent,
-    DialogImportWarningsData,
-} from "./dialog/dialog-import-warnings/dialog-import-warnings.component";
 import { haveArraysEqualContent } from "./util/non-ui-utils";
+import { Router } from "@angular/router";
 
 @Injectable()
 export class TracingEffects {
@@ -51,6 +48,7 @@ export class TracingEffects {
         private tableService: TableService,
         private ioService: IOService,
         private store: Store<fromTracing.State>,
+        private router: Router,
     ) {}
 
     showStationProperties$ = createEffect(
@@ -711,29 +709,9 @@ export class TracingEffects {
                     tracingEffectActions.TracingActionTypes
                         .ShowDataImportWarningsMSA,
                 ),
-                withLatestFrom(
-                    this.store.pipe(
-                        select(tracingSelectors.selectImportWarnings),
-                    ),
-                    this.store.pipe(
-                        select(tracingSelectors.selectSourceFileName),
-                    ),
-                ),
-                mergeMap(([, warnings, fileName]) => {
-                    const fileNameExists =
-                        fileName && fileName.trim().length > 0;
-                    const description =
-                        "The following warnings occurred while importing";
-
-                    const data: DialogImportWarningsData = {
-                        description: fileNameExists
-                            ? `${description} ${fileName}`
-                            : description,
-                        warnings: warnings,
-                    };
-
-                    this.dialogService.open(DialogImportWarningsComponent, {
-                        data: data,
+                mergeMap(() => {
+                    this.router.navigate(["/data"]).catch(() => {
+                        throw new Error("Unable to navigate.");
                     });
 
                     return EMPTY;

@@ -85,17 +85,17 @@ import { PrefixEditorViewComponent } from "./configuration/prefix-editor-view/pr
 import { EmptyGraphComponent } from "./graph/components/empty-state/graph-empty.component";
 import { LoadingGraphComponent } from "./graph/components/graph-loading/graph-loading.component";
 import { DialogMovableComponent } from "./dialog/dialog-movable/dialog-movable.component";
-import { DialogImportWarningsComponent } from "./dialog/dialog-import-warnings/dialog-import-warnings.component";
 import { DialogIssueReportComponent } from "./dialog/dialog-issue-report/dialog-issue-report.component";
 import { WarningIconViewComponent } from "./visio/warning-icon-view/warning-icon-view.component";
 import { VisibilitySensorDirective } from "./graph/components/visibility-sensor.directive";
 import { NgxDatatableAddSelectAllDirective } from "./shared/ngxdatatable-add-select-all.directive";
 import { NgxDatatableMouseSelectFixDirective } from "./shared/ngxdatatable-mouse-select-fix";
 import { EdgeWidthEditViewComponent } from "./configuration/edge-width-edit-view/edge-width-edit-view.component";
-import { DataViewComponent } from "./components/dataview/dataview.component";
+import { DataViewContainerComponent } from "./dataview/components/dataview-container/dataview-container.component";
 import { DashboardCardLayoutComponent } from "./dashboard/components/dashboard-card-layout/dashboard-card-layout.component";
 import { DashboardContainerComponent } from "./dashboard/components/dashboard-container/dashboard-container.component";
 import { SimpleCountsCardViewComponent } from "./dashboard/components/simple-counts-card-view/simple-counts-card-view.component";
+import { ModelLoadedViewComponent } from "./dataview/components/model-loaded-view/model-loaded-view.component";
 
 @NgModule({
     imports: [
@@ -116,13 +116,12 @@ import { SimpleCountsCardViewComponent } from "./dashboard/components/simple-cou
     ],
     declarations: [
         MainTracingComponent,
-        DataViewComponent,
+        DataViewContainerComponent,
         DialogActionsComponent,
         DialogAlertComponent,
         DialogPromptComponent,
         DialogSelectComponent,
         DialogMovableComponent,
-        DialogImportWarningsComponent,
         DialogIssueReportComponent,
         StationPropertiesComponent,
         DeliveryPropertiesComponent,
@@ -198,6 +197,7 @@ import { SimpleCountsCardViewComponent } from "./dashboard/components/simple-cou
         DashboardCardLayoutComponent,
         DashboardContainerComponent,
         SimpleCountsCardViewComponent,
+        ModelLoadedViewComponent,
     ],
     exports: [],
 })

@@ -1,0 +1,32 @@
+<div>
+    <div class="fcl-scroll-container">
+        <div class="fcl-scroll-container-header">
+            <div class="fcl-body-title">Data import status:</div>
+
+            <div class="fcl-body-sub-title">
+                @if (!hasWarnings) {
+                    <div>File</div>
+                    <div class="fcl-filename">'{{ filename }}'</div>
+                    <div>loaded successfully!</div>
+                } @else {
+                    <div>File loaded with warnings</div>
+                }
+            </div>
+
+            @if (hasWarnings) {
+                <div>
+                    The following warnings occurred while importing
+                    <span class="fcl-filename">'{{ filename }}':</span>
+                </div>
+            }
+        </div>
+
+        @if (hasWarnings) {
+            <ul class="fcl-import-warnings">
+                @for (warning of warnings; track warning) {
+                    <li>{{ warning }}</li>
+                }
+            </ul>
+        }
+    </div>
+</div>

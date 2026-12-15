@@ -4,9 +4,9 @@ import { Routes, RouterModule, mapToCanActivate } from "@angular/router";
 import { AuthGuard } from "./../user/guards/auth.guard";
 import { MainTracingComponent } from "./components/main-tracing.component";
 import { environment } from "./../../environments/environment";
-import { DataViewComponent } from "./components/dataview/dataview.component";
 import { ModelIsLoadedGuard } from "./guards/model-is-loaded.guard";
 import { DashboardContainerComponent } from "./dashboard/components/dashboard-container/dashboard-container.component";
+import { DataViewContainerComponent } from "./dataview/components/dataview-container/dataview-container.component";
 
 const tracingRoutes: Routes = [
     {
@@ -25,7 +25,7 @@ const tracingRoutes: Routes = [
     },
     {
         path: "data",
-        component: DataViewComponent,
+        component: DataViewContainerComponent,
         canActivate: environment.serverless
             ? undefined
             : mapToCanActivate([AuthGuard]),

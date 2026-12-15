@@ -1,8 +1,0 @@
-<div>
-    @if ((isModelLoaded$ | async) === false) {
-        <fcl-graph-empty />
-    }
-    @if ((isModelLoading$ | async) === true) {
-        <fcl-graph-loading />
-    }
-</div>

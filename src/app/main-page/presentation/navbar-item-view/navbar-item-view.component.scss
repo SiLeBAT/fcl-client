@@ -34,9 +34,30 @@ a {
         line-height: 12px;
     }
 
-    .mat-icon {
-        font-size: 36px;
+    div:has(> mat-icon) {
+        display: grid;
+        place-items: center;
         height: 36px;
         width: 36px;
+
+        mat-icon {
+            font-size: 36px;
+            height: 36px;
+            width: 36px;
+            grid-area: 1 / 1;
+
+            &.fcl-warning {
+                font-size: 24px;
+                height: 24px;
+                width: 24px;
+                color: fcl.$fcl-warning-color;
+                z-index: 2;
+
+                &:last-of-type {
+                    color: fcl.$fcl-primary-color;
+                    z-index: 3;
+                }
+            }
+        }
     }
 }

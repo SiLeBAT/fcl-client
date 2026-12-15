@@ -5,6 +5,7 @@
             @if (isUserAuthorized$ | async) {
                 <fcl-navbar-view
                     [isModelLoaded]="isModelLoaded$ | async"
+                    [importWarningsExist]="importWarningsExist$ | async"
                 ></fcl-navbar-view>
             }
         </div>

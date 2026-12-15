@@ -1,0 +1,73 @@
+@use "../../../../../assets/sass/base" as fcl;
+
+:host > div {
+    container-type: size;
+    width: 100vw;
+    height: 100%;
+}
+
+.fcl-scroll-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: auto;
+    width: 100vw;
+    align-items: center;
+
+    > :first-child {
+        margin-top: auto;
+    }
+
+    > :last-child {
+        margin-bottom: auto;
+    }
+}
+
+.fcl-scroll-container-header {
+    text-align: center;
+    width: 100%;
+
+    &:has(+ .fcl-import-warnings) {
+        padding-bottom: fcl.$double-space;
+    }
+
+    > div {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@container (height > 400px) {
+    // sticky scroll container header
+    .fcl-scroll-container:has(.fcl-import-warnings)
+        .fcl-scroll-container-header {
+        position: sticky;
+        top: 0;
+        background-color: white;
+    }
+}
+
+.fcl-body-title {
+    font-size: 18pt;
+    font-weight: 500;
+    padding: 1.5lh 0 1lh;
+}
+
+.fcl-body-sub-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-items: center;
+    justify-content: center;
+    gap: 0.5ch;
+    font-size: 18pt;
+    margin-bottom: 1lh;
+}
+
+.fcl-import-warnings {
+    max-width: max(200px, min(100vw, 80ch));
+    margin-block-start: 0;
+}
+
+.fcl-filename {
+    text-wrap: pretty;
+}

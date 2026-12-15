@@ -18,6 +18,9 @@ export class PageHeaderContainerComponent {
 
     isModelLoaded$ = this.store.select(TracingSelectors.selectIsModelLoaded);
     fileName$ = this.store.select(TracingSelectors.selectSourceFileName);
+    importWarningsExist$ = this.store.select(
+        TracingSelectors.selectImportHasWarnings,
+    );
 
     isReportAvailable$ = this.store.pipe(
         select(TracingSelectors.getVisioReport),

@@ -1,0 +1,14 @@
+<div>
+    @if ((isModelLoaded$ | async) === true) {
+        <fcl-model-loaded-view
+            [filename]="filename$ | async"
+            [warnings]="importWarnings$ | async"
+        />
+    }
+    @if ((isModelLoaded$ | async) === false) {
+        <fcl-graph-empty />
+    }
+    @if ((isModelLoading$ | async) === true) {
+        <fcl-graph-loading />
+    }
+</div>

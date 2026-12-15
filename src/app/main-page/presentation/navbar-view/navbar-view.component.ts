@@ -10,10 +10,7 @@ import { NavBarItem } from "@app/main-page/model/types";
 export class NavBarViewComponent implements OnChanges {
     @Input() isModelLoaded: boolean;
     @Input() isReportAvailable: boolean;
-    @Input() isTracingViewActive: boolean;
-    @Input() isDataViewActive: boolean;
-    @Input() isDashboardViewActive: boolean;
-    @Input() isReportViewActive: boolean;
+    @Input() importWarningsExist = false;
 
     navbarItems: NavBarItem[] = [];
 
@@ -26,6 +23,7 @@ export class NavBarViewComponent implements OnChanges {
             {
                 label: "Data",
                 disabled: false,
+                showWarningIcon: this.importWarningsExist,
                 icon: "storage",
                 link: "/data",
             },
